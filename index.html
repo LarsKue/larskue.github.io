@@ -181,15 +181,14 @@
       });
       rail.append(it.node);
     });
-    // headings and entries get one line each; the current entry takes the remaining height,
+    // headings and entries get one line each, the current entry a bit more;
     // entries of closed sections collapse
     let open = 0, cur = 0;
     function layout() {
       const size = it => it.level ? (it.head === open ? 26 : 0) : 32;
-      const rest = items.reduce((sum, it, i) => sum + (i === cur ? 0 : size(it)), 0);
       let y = 0;
       items.forEach((it, i) => {
-        const s = i === cur ? Math.max(size(it), rail.clientHeight - rest) : size(it);
+        const s = i === cur && it.level ? 44 : size(it);
         it.node.style.top = y + "px";
         it.node.style.height = s + "px";
         y += s;

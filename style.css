@@ -143,6 +143,15 @@ section + section { margin-top: 2.5rem; }
 @media (min-width: 1500px) {
   .rail, body.show-papers .rail { position: fixed; top: 0; right: 0; width: 170px; min-width: 0; flex: none; }
   .rail-inner { top: 5rem; left: 0.5rem; right: 1rem; }
+  /* work view: equal space left of the photo, between the columns and before the rail */
+  .stage { max-width: none; padding: 0; justify-content: flex-start; }
+  .about { margin-left: calc((100% - 560px) / 2); transition: margin-left 0.35s ease; }
+  body.show-papers .about { margin-left: calc((100% - 1282px) / 3); }
+  .papers { transition: flex-basis 0.35s ease, margin-left 0.35s ease, opacity 0.25s ease, transform 0.35s ease, visibility 0s linear 0.35s; }
+  body.show-papers .papers {
+    margin-left: calc((100% - 1282px) / 3 - 48px);
+    transition: flex-basis 0.35s ease, margin-left 0.35s ease, opacity 0.25s ease 0.1s, transform 0.35s ease, visibility 0s;
+  }
 }
 /* screens too narrow for both columns: one view at a time, no sliding */
 @media (max-width: 1219px) {
