@@ -56,6 +56,15 @@ h1 { margin: 0 0 0.5rem; font-size: 3.2rem; line-height: 1.1; color: var(--accen
 .bio { max-height: 14em; overflow: hidden; transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.35s ease; }
 body.show-papers .bio { max-height: 0; opacity: 0; margin-bottom: 0; }
 
+/* scroll-linked opening (wide screens): --p runs from 0 to 1 while the wheel pulls the work panel in */
+body.dragging .papers, body.dragging .rail, body.dragging .about, body.dragging .bio { transition: none; }
+body.dragging .papers {
+  flex-basis: calc(var(--p) * 600px); max-height: none; visibility: visible;
+  opacity: var(--p); transform: translateX(calc((1 - var(--p)) * 60px));
+}
+body.dragging .rail { flex-basis: calc(var(--p) * 180px); height: 100vh; opacity: var(--p); visibility: visible; }
+body.dragging .bio { max-height: calc((1 - var(--p)) * 14em); opacity: calc(1 - var(--p)); margin-bottom: calc((1 - var(--p)) * 1rem); }
+
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.2rem; font-size: 0.95rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .links a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; }
 .links svg { width: 1.2em; height: 1.2em; fill: var(--accent); flex-shrink: 0; }
@@ -145,6 +154,7 @@ section + section { margin-top: 2.5rem; }
   .about { transition: flex-basis 0.3s ease, padding-top 0.35s ease; }
   body.show-papers .about { flex-basis: 480px; transition: flex-basis 0.3s ease 0.2s, padding-top 0.35s ease; }
   body:not(.show-papers) .bio { transition: max-height 0.35s ease, opacity 0.25s ease 0.25s, margin 0.35s ease; }
+  body.dragging .about { flex-basis: calc(560px - var(--p) * 80px); }
 }
 /* wide screens: the rail leaves the stage and hugs the right edge */
 @media (min-width: 1500px) {
@@ -163,16 +173,16 @@ section + section { margin-top: 2.5rem; }
     margin-left: calc((100% - 1322px) / 3 - 48px);
     transition: flex-basis 0.35s ease, margin-left 0.35s ease, opacity 0.25s ease 0.1s, transform 0.35s ease, visibility 0s;
   }
+  body.dragging .about { margin-left: calc((100% - 560px) / 2 * (1 - var(--p)) + (100% - 1322px) / 3 * var(--p)); }
+  body.dragging .papers { flex-basis: calc(var(--p) * 640px); margin-left: calc(((100% - 1322px) / 3 - 48px) * var(--p)); }
 }
-/* screens too narrow for both columns: one view at a time, no sliding */
+/* screens too narrow for both columns: one long page, Work below About */
 @media (max-width: 1219px) {
   .stage { display: block; max-width: 680px; }
   .about { padding-bottom: 2rem; }
-  .papers { display: none; opacity: 1; transform: none; visibility: visible; max-height: none; }
+  .papers { display: block; opacity: 1; transform: none; visibility: visible; max-height: none; }
   .papers-inner { width: auto; padding: 2.5rem 0 3rem; }
-  body.show-papers .about { display: none; }
-  body.show-papers .papers { display: block; }
-  .about, body.show-papers .papers { animation: fade-in 0.3s ease; }
+  .about { animation: fade-in 0.3s ease; }
 }
 @keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) {
@@ -182,10 +192,7 @@ section + section { margin-top: 2.5rem; }
   .photo { width: 220px; height: 220px; }
   h1 { font-size: 2.4rem; }
   .bio { text-align: left; }
-  .papers { display: none; opacity: 1; transform: none; visibility: visible; }
   .papers-inner { width: auto; padding: 2rem 0 3rem; }
-  body.show-papers .about { display: none; }
-  body.show-papers .papers { display: block; }
 }
 @media (max-width: 560px) {
   .tags .item { display: block; }

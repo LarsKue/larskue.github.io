@@ -142,17 +142,25 @@
   <aside class="rail" aria-label="Sections"><div class="rail-inner"></div></aside>
   </main>
   <script>
-    // About and Work are two states of one page: #work slides the work panel in
+    // wide screens: About and Work are two states of one page, #work slides the work panel in.
+    // narrow screens: one long page, Work below About, and the tabs scroll
+    const wide = matchMedia("(min-width: 1220px)");
+    const papers = document.querySelector(".papers");
     const isWork = () => ["#work", "#publications"].includes(location.hash);
+    const mark = on => document.querySelectorAll(".pages a[href^='#']").forEach(a => {
+      if (a.getAttribute("href") === (on ? "#work" : "#about")) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    const markByScroll = () => { if (!wide.matches) mark(papers.getBoundingClientRect().top < innerHeight / 2); };
     const sync = () => {
-      const on = isWork();
+      const on = isWork() && wide.matches;
       document.body.classList.toggle("show-papers", on);
-      document.querySelectorAll(".pages a[href^='#']").forEach(a => {
-        if (a.getAttribute("href") === (on ? "#work" : "#about")) a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
-      });
+      if (wide.matches) mark(on);
+      else markByScroll();
       requestAnimationFrame(() => { layout(); progress(); });
     };
+    wide.addEventListener("change", sync);
+    addEventListener("scroll", markByScroll, { passive: true });
     let switched = 0;
     const go = hash => {
       history.pushState(null, "", hash);
@@ -162,9 +170,16 @@
       switched = performance.now();
       edgeSince = edge() ? switched : 0;
     };
+    const scrollToView = (hash, behavior) => {
+      const top = hash === "#about" ? 0 : papers.getBoundingClientRect().top + scrollY;
+      scrollTo({ top, behavior });
+    };
     document.querySelectorAll(".pages a[href^='#'], .brand").forEach(a => a.addEventListener("click", e => {
       e.preventDefault();
-      go(a.getAttribute("href"));
+      const hash = a.getAttribute("href");
+      if (wide.matches) return go(hash);
+      history.replaceState(null, "", hash);
+      scrollToView(hash, "smooth");
     }));
 
     // scrolling past the end of About opens Work; scrolling up past the top of Work returns.
@@ -179,12 +194,36 @@
     }, { passive: true });
     const nudge = down => {
       const now = performance.now();
-      if (now - switched < 900 || !edgeSince || now - edgeSince < 400 || down === isWork()) return false;
+      if (!wide.matches || now - switched < 900 || !edgeSince || now - edgeSince < 400 || down === isWork()) return false;
       go(down ? "#work" : "#about");
       return true;
     };
+
+    // at the end of About the wheel pulls the work panel in: --p runs from 0 to 1 with the
+    // scroll distance. On release it opens past 35% (one mouse-wheel notch) and slides back below that
+    let p = 0, settle;
+    const release = () => {
+      clearTimeout(settle);
+      const open = p > 0.35;
+      p = 0;
+      document.body.classList.remove("dragging");
+      if (open) {
+        go("#work");
+        swallowing = true;
+      }
+    };
+    const pullIn = dy => {
+      p = Math.min(1, Math.max(0, p + dy / 300));
+      document.body.style.setProperty("--p", p);
+      document.body.classList.toggle("dragging", p > 0);
+      clearTimeout(settle);
+      if (p === 1) release();
+      else settle = setTimeout(release, 160);
+    };
+
     let pull = 0, lastWheel = 0, swallowing = false;
     addEventListener("wheel", ev => {
+      if (!wide.matches) return;
       const now = performance.now();
       const sameGesture = now - lastWheel < 200;
       lastWheel = now;
@@ -194,7 +233,14 @@
         return;
       }
       swallowing = false;
-      pull = sameGesture ? pull + ev.deltaY : ev.deltaY;
+      // Firefox reports mouse wheels in lines, not pixels
+      const dy = ev.deltaY * (ev.deltaMode === 1 ? 40 : ev.deltaMode === 2 ? innerHeight : 1);
+      if (!isWork() && (p > 0 || (dy > 0 && edge()))) {
+        ev.preventDefault();
+        pullIn(dy);
+        return;
+      }
+      pull = sameGesture ? pull + dy : dy;
       if (Math.abs(pull) > 60 && nudge(pull > 0)) {
         swallowing = true;
         pull = 0;
@@ -274,7 +320,10 @@
     // no slide on first paint, only on clicks
     requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("no-anim")));
     // the hash is a view switch, not an anchor: stay at the top on load
-    if (location.hash) addEventListener("load", () => { scrollTo(0, 0); progress(); });
+    if (location.hash) addEventListener("load", () => {
+      scrollToView(wide.matches || !isWork() ? "#about" : "#work", "instant");
+      progress();
+    });
   </script>
 </body>
 </html>
