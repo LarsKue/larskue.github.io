@@ -136,11 +136,15 @@ section + section { margin-top: 2.5rem; }
   footer { margin-top: 0.75rem; }
 }
 @media (max-width: 1359px) { .rail { display: none; } }
+/* two-column widths: the sticky left column sits at mid-height of the window in the work view */
+@media (min-width: 1220px) {
+  body.show-papers .about { padding-top: max(3rem, calc(50vh - 300px)); }
+}
 /* mid widths: the bio is gone in the work view, so the left column narrows to make room for the rail;
    it narrows after the bio has faded and widens before the bio fades back in */
 @media (min-width: 1360px) and (max-width: 1499px) {
-  .about { transition: flex-basis 0.3s ease; }
-  body.show-papers .about { flex-basis: 480px; transition: flex-basis 0.3s ease 0.2s; }
+  .about { transition: flex-basis 0.3s ease, padding-top 0.35s ease; }
+  body.show-papers .about { flex-basis: 480px; transition: flex-basis 0.3s ease 0.2s, padding-top 0.35s ease; }
   body:not(.show-papers) .bio { transition: max-height 0.35s ease, opacity 0.25s ease 0.25s, margin 0.35s ease; }
 }
 /* wide screens: the rail leaves the stage and hugs the right edge */
@@ -152,8 +156,7 @@ section + section { margin-top: 2.5rem; }
   /* work view: equal space left of the photo, between the columns and before the rail */
   .stage { max-width: none; padding: 0; justify-content: flex-start; }
   .about { margin-left: calc((100% - 560px) / 2); transition: margin-left 0.35s ease, padding-top 0.35s ease; }
-  /* sticky left column sits at mid-height of the window */
-  body.show-papers .about { margin-left: calc((100% - 1322px) / 3); padding-top: max(3rem, calc(50vh - 300px)); }
+  body.show-papers .about { margin-left: calc((100% - 1322px) / 3); }
   .papers-inner { width: 640px; }
   body.show-papers .papers { flex-basis: 640px; }
   .papers { transition: flex-basis 0.35s ease, margin-left 0.35s ease, opacity 0.25s ease, transform 0.35s ease, visibility 0s linear 0.35s; }
