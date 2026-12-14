@@ -149,6 +149,7 @@ section + section { margin-top: 2.5rem; }
 /* two-column widths: the sticky left column sits at mid-height of the window in the work view */
 @media (min-width: 1220px) {
   body.show-papers .about { padding-top: max(3rem, calc(50vh - 300px)); }
+  body.dragging .about { padding-top: calc(var(--pad0) + (max(3rem, 50vh - 300px) - var(--pad0)) * var(--p)); }
 }
 /* mid widths: the bio is gone in the work view, so the left column narrows to make room for the rail;
    it narrows after the bio has faded and widens before the bio fades back in */

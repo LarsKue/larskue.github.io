@@ -235,6 +235,10 @@
     };
     const pullIn = dy => {
       t = Math.min(1, Math.max(0, t + dy / 300));
+      // the closed view's top padding, so the vertical centering of the open view moves with --p
+      if (!document.body.classList.contains("dragging")) {
+        document.body.style.setProperty("--pad0", getComputedStyle(document.querySelector(".about")).paddingTop);
+      }
       document.body.classList.add("dragging");
       clearTimeout(settle);
       settle = setTimeout(release, 160);
