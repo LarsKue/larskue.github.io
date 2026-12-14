@@ -58,8 +58,10 @@ body.show-papers .bio { max-height: 0; opacity: 0; margin-bottom: 0; }
 
 /* scroll-linked opening (wide screens): --p runs from 0 to 1 while the wheel pulls the work panel in */
 body.dragging .papers, body.dragging .rail, body.dragging .about, body.dragging .bio { transition: none; }
+/* the gutter stays reserved, so the scrollbar of the open view does not shift the layout */
+html { scrollbar-gutter: stable; }
 body.dragging .papers {
-  flex-basis: calc(var(--p) * 600px); max-height: none; visibility: visible;
+  flex-basis: calc(var(--p) * 600px); max-height: 100vh; visibility: visible;
   opacity: var(--p); transform: translateX(calc((1 - var(--p)) * 60px));
 }
 body.dragging .rail { flex-basis: calc(var(--p) * 180px); height: 100vh; opacity: var(--p); visibility: visible; }
