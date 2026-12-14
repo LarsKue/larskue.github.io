@@ -73,6 +73,15 @@ h2:first-child { margin-top: 0; }
 .entries .fig img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
 @media (max-width: 560px) { .entries li.has-fig { grid-template-columns: 1fr; } .entries .fig { min-height: 150px; } }
 .more { text-align: center; margin: 0.5rem 0 0; }
+/* cue under the links: the work view is one scroll away */
+.to-work {
+  display: inline-flex; flex-direction: column; align-items: center; margin: 0.6rem 0 0;
+  color: var(--muted); font-size: 0.85rem; line-height: 1.3; text-decoration: none;
+}
+.to-work svg { width: 1.1rem; height: 1.1rem; animation: nudge 2.4s ease-in-out infinite; }
+.to-work:hover, .to-work:focus-visible { color: var(--accent); }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(4px); } }
+body.show-papers .to-work { display: none; }
 .button {
   display: inline-block; padding: 0.55rem 1.2rem; border-radius: 6px;
   background: var(--accent); color: var(--bg); font-size: 0.9rem; font-weight: 700; text-decoration: none;
@@ -196,5 +205,6 @@ section + section { margin-top: 2.5rem; }
 body.no-anim * { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .rail .label, .rail .mark, .rail .seg { transition: none; }
+  .to-work svg { animation: none; }
   * { transition: none !important; }
 }

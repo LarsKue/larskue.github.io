@@ -26,7 +26,7 @@
         <span class="line"><span class="item">Bayesian Experimental Design</span> <span class="sep" aria-hidden="true">·</span> <span class="item">BayesFlow Co-Lead</span></span>
       </p>
       <p class="bio">
-        I design novel, fast and scalable deep learning algorithms for Bayesian experimental design and <span class="nw">simulation-based</span> inference.
+        I design novel, fast, and scalable deep learning algorithms for Bayesian experimental design and <span class="nw">simulation-based</span> inference.
         I&nbsp;have a&nbsp;passion for clean, <span class="nw">user-friendly</span> software and <span class="nw">co-lead</span> the development of <a href="https://github.com/bayesflow-org/bayesflow">BayesFlow</a>.
         I&nbsp;am looking for industry research roles after my Ph.D. ends in June&nbsp;2027.
       </p>
@@ -38,6 +38,7 @@
         <li><a href="cv.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
   <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>CV</a></li>
       </ul>
+      <a class="to-work" href="#work">See my work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <footer>© 2026 Lars Kühmichel (Kuehmichel)</footer>
     </div>
   </section>
@@ -153,12 +154,51 @@
       });
       requestAnimationFrame(() => { layout(); progress(); });
     };
-    document.querySelectorAll(".pages a[href^='#'], .brand").forEach(a => a.addEventListener("click", e => {
-      e.preventDefault();
-      history.pushState(null, "", a.getAttribute("href"));
+    let switched = 0;
+    const go = hash => {
+      history.pushState(null, "", hash);
       sync();
       scrollTo({ top: 0 });
+      switched = performance.now();
+      edgeSince = edge() ? switched : 0;
+    };
+    document.querySelectorAll(".pages a[href^='#'], .brand, .to-work").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      go(a.getAttribute("href"));
     }));
+
+    // scrolling past the end of About opens Work; scrolling up past the top of Work returns.
+    // the page must rest at that edge first, so a scroll that only reaches it does not switch,
+    // and the pause after a switch swallows trackpad momentum
+    let edgeSince = performance.now();
+    const edge = () => isWork() ? scrollY <= 0 : scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    addEventListener("scroll", () => {
+      if (!edge()) edgeSince = 0;
+      else if (!edgeSince) edgeSince = performance.now();
+    }, { passive: true });
+    const nudge = down => {
+      const now = performance.now();
+      if (now - switched < 900 || !edgeSince || now - edgeSince < 400 || down === isWork()) return;
+      go(down ? "#work" : "#about");
+    };
+    let pull = 0, pullTimer;
+    addEventListener("wheel", ev => {
+      pull += ev.deltaY;
+      clearTimeout(pullTimer);
+      pullTimer = setTimeout(() => { pull = 0; }, 200);
+      if (Math.abs(pull) > 60) { nudge(pull > 0); pull = 0; }
+    }, { passive: true });
+    let touchY = null;
+    addEventListener("touchstart", ev => { touchY = ev.touches[0].clientY; }, { passive: true });
+    addEventListener("touchend", ev => {
+      const dy = touchY - ev.changedTouches[0].clientY;
+      if (Math.abs(dy) > 70) nudge(dy > 0);
+      touchY = null;
+    }, { passive: true });
+    addEventListener("keydown", ev => {
+      if (["ArrowDown", "PageDown", " "].includes(ev.key)) nudge(true);
+      else if (["ArrowUp", "PageUp"].includes(ev.key)) nudge(false);
+    });
 
     // rail: one straight line, a segment per section and per entry; the current part is navy
     const panel = document.querySelector(".papers-inner");
