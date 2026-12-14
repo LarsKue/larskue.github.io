@@ -165,8 +165,9 @@
     const rail = document.querySelector(".rail-inner");
     const items = [];
     panel.querySelectorAll(":scope > section").forEach(sec => {
-      items.push({ el: sec, label: sec.querySelector("h2").textContent, level: 0 });
-      sec.querySelectorAll("li[data-short]").forEach(li => items.push({ el: li, label: li.dataset.short, level: 1 }));
+      const head = items.length;
+      items.push({ el: sec, label: sec.querySelector("h2").textContent, level: 0, head });
+      sec.querySelectorAll("li[data-short]").forEach(li => items.push({ el: li, label: li.dataset.short, level: 1, head }));
     });
     items.forEach(it => {
       it.node = document.createElement("a");
@@ -185,7 +186,7 @@
       let last = -Infinity;
       items.forEach(it => {
         const top = it.el.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-        const y = Math.max(top / H * h, last + (it.level ? 20 : 26));
+        const y = Math.max(top / H * h, last + (it.level ? 16 : 26));
         it.y = y; last = y;
       });
       items.forEach((it, i) => {
@@ -205,6 +206,8 @@
       items.forEach((it, i) => {
         it.node.classList.toggle("current", i === cur);
         it.node.classList.toggle("in-section", i === sec);
+        // only the current section shows its entries
+        it.node.classList.toggle("open", it.head === sec);
       });
     }
     addEventListener("scroll", progress, { passive: true });

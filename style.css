@@ -99,10 +99,16 @@ body.show-papers .rail {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.2s ease;
 }
 .rail .level-0 .label { font-size: 0.88rem; font-weight: 700; }
-.rail .level-1 .label { left: 24px; }
+.rail .level-1 .label {
+  left: 34px; top: -0.15em; font-size: 0.68rem; opacity: 0; visibility: hidden;
+  transition: color 0.2s ease, font-size 0.2s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+.rail .level-1.open .label { opacity: 1; visibility: visible; transition: color 0.2s ease, font-size 0.2s ease, opacity 0.25s ease, visibility 0s; }
+.rail .level-1.current .label { font-size: 0.8rem; }
 .rail .mark:hover .label { color: var(--text); }
 .rail .current .seg { background: var(--accent); }
 .rail .current .label, .rail .in-section .label { color: var(--accent); }
+.rail .in-section .seg { background: var(--accent); }
 
 section + section { margin-top: 2.5rem; }
 .entries .title:not(a) { display: block; }
@@ -154,5 +160,6 @@ section + section { margin-top: 2.5rem; }
 }
 body.no-anim * { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
+  .rail .label { transition: none; }
   * { transition: none !important; }
 }
