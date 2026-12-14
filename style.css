@@ -76,7 +76,13 @@ h2:first-child { margin-top: 0; }
 @media (prefers-color-scheme: dark) { .entries .fig.card { filter: brightness(0.82); border-radius: 8px; } }
 .entries .fig img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
 @media (max-width: 560px) { .entries li.has-fig { grid-template-columns: 1fr; } .entries .fig { min-height: 150px; } }
-.more { color: var(--muted); }
+.more { text-align: center; margin: 0.5rem 0 0; }
+.button {
+  display: inline-block; padding: 0.55rem 1.2rem; border-radius: 6px;
+  background: var(--accent); color: var(--bg); font-size: 0.9rem; font-weight: 700; text-decoration: none;
+  transition: filter 0.15s ease;
+}
+.button:hover, .button:focus-visible { filter: brightness(1.15); }
 footer { margin-top: 1.5rem; font-size: 0.8rem; color: var(--muted); }
 
 body.show-papers .about { position: sticky; top: 0; align-self: flex-start; }
@@ -132,6 +138,11 @@ section + section { margin-top: 2.5rem; }
   footer { margin-top: 0.75rem; }
 }
 @media (max-width: 1359px) { .rail { display: none; } }
+/* wide screens: the rail leaves the stage and hugs the right edge */
+@media (min-width: 1500px) {
+  .rail, body.show-papers .rail { position: fixed; top: 0; right: 0; width: 170px; min-width: 0; flex: none; }
+  .rail-inner { top: 5rem; left: 0.5rem; right: 1rem; }
+}
 /* screens too narrow for both columns: one view at a time, no sliding */
 @media (max-width: 1219px) {
   .stage { display: block; max-width: 680px; }
