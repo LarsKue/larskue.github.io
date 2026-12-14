@@ -181,32 +181,32 @@
       });
       rail.append(it.node);
     });
+    // headings and entries get one line each; the current entry takes the remaining height,
+    // entries of closed sections collapse
+    let open = 0, cur = 0;
     function layout() {
-      const H = panel.offsetHeight, h = rail.clientHeight;
-      let last = -Infinity;
-      items.forEach(it => {
-        const top = it.el.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-        const y = Math.max(top / H * h, last + (it.level ? 16 : 26));
-        it.y = y; last = y;
-      });
+      const size = it => it.level ? (it.head === open ? 26 : 0) : 32;
+      const rest = items.reduce((sum, it, i) => sum + (i === cur ? 0 : size(it)), 0);
+      let y = 0;
       items.forEach((it, i) => {
-        const next = i + 1 < items.length ? items[i + 1].y : h;
-        it.node.style.top = it.y + "px";
-        it.node.style.height = Math.max(2, next - it.y) + "px";
+        const s = i === cur ? Math.max(size(it), rail.clientHeight - rest) : size(it);
+        it.node.style.top = y + "px";
+        it.node.style.height = s + "px";
+        y += s;
       });
     }
     function progress() {
       if (!document.body.classList.contains("show-papers")) return;
       const read = scrollY + innerHeight / 3;
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      let cur = 0, sec = 0;
-      items.forEach((it, i) => { if (it.el.getBoundingClientRect().top + scrollY <= read) cur = i; });
-      if (atEnd) cur = items.length - 1;
-      items.forEach((it, i) => { if (!it.level && i <= cur) sec = i; });
+      let now = 0;
+      items.forEach((it, i) => { if (it.el.getBoundingClientRect().top + scrollY <= read) now = i; });
+      if (atEnd) now = items.length - 1;
+      const sec = items[now].head;
+      if (now !== cur) { cur = now; open = sec; layout(); }
       items.forEach((it, i) => {
         it.node.classList.toggle("current", i === cur);
         it.node.classList.toggle("in-section", i === sec);
-        // only the current section shows its entries
         it.node.classList.toggle("open", it.head === sec);
       });
     }
