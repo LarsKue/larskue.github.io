@@ -43,6 +43,7 @@ body.show-papers .papers {
   transition: flex-basis 0.35s ease, opacity 0.25s ease 0.1s, transform 0.35s ease, visibility 0s;
 }
 
+picture { display: contents; }
 .photo {
   display: block; margin: 0 auto 1.75rem; width: 250px; height: 250px; max-width: 70vw; max-height: 70vw;
   border-radius: 50%; object-fit: cover; box-shadow: 0 18px 48px var(--shadow);
