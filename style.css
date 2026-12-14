@@ -2,9 +2,7 @@
 @font-face { font-family: "Lato"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/lato-bold.woff2") format("woff2"); }
 
 :root { --accent: #1f3f77; --text: #1a1a1a; --muted: #5c5c5c; --bg: #fff; --bar: #1f3f77; --bar-text: #fff; --shadow: rgba(0, 0, 0, 0.2); }
-@media (prefers-color-scheme: dark) {
-  :root { --accent: #8fb3ee; --text: #ececec; --muted: #a8a8a8; --bg: #15171a; --bar: #0d1b33; --bar-text: #ececec; --shadow: rgba(0, 0, 0, 0.6); }
-}
+:root { color-scheme: light; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -68,12 +66,10 @@ h2:first-child { margin-top: 0; }
 .entries li { margin-bottom: 1.5rem; font-size: 0.9rem; line-height: 1.5; }
 .entries .title { font-weight: 700; }
 .entries .meta { display: block; font-size: 0.9em; color: var(--muted); }
-.entries .desc { display: block; text-wrap: pretty; }
+.entries .desc { display: block; text-wrap: balance; }
 .entries .title, h1, h2 { text-wrap: balance; }
 .entries li.has-fig { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
 .entries .fig { position: relative; display: block; min-height: 110px; }
-.entries .fig.card { border-radius: 6px; background: #fff; }
-@media (prefers-color-scheme: dark) { .entries .fig.card { filter: brightness(0.82); border-radius: 8px; } }
 .entries .fig img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
 @media (max-width: 560px) { .entries li.has-fig { grid-template-columns: 1fr; } .entries .fig { min-height: 150px; } }
 .more { text-align: center; margin: 0.5rem 0 0; }
@@ -108,11 +104,12 @@ body.show-papers .rail {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: color 0.2s ease, font-size 0.25s ease, opacity 0.25s ease;
 }
-.rail .level-0 .label { font-size: 0.9rem; font-weight: 700; }
+.rail .level-0 .seg { width: 6px; border-radius: 3px; }
+.rail .level-0 .label { left: 16px; font-size: 1.1rem; font-weight: 700; }
 .rail .level-1 .seg { left: 12px; }
-.rail .level-1 .label { left: 26px; font-size: 0.8rem; opacity: 0; }
+.rail .level-1 .label { left: 26px; font-size: 0.85rem; opacity: 0; }
 .rail .level-1.open .label { opacity: 1; }
-.rail .level-1.current .label { font-size: 0.95rem; }
+.rail .level-1.current .label { font-size: 1rem; }
 .rail .level-1:not(.open) { pointer-events: none; }
 .rail .mark:hover .label { color: var(--text); }
 .rail .current .seg { background: var(--accent); }
@@ -139,17 +136,29 @@ section + section { margin-top: 2.5rem; }
   footer { margin-top: 0.75rem; }
 }
 @media (max-width: 1359px) { .rail { display: none; } }
+/* mid widths: the bio is gone in the work view, so the left column narrows to make room for the rail;
+   it narrows after the bio has faded and widens before the bio fades back in */
+@media (min-width: 1360px) and (max-width: 1499px) {
+  .about { transition: flex-basis 0.3s ease; }
+  body.show-papers .about { flex-basis: 480px; transition: flex-basis 0.3s ease 0.2s; }
+  body:not(.show-papers) .bio { transition: max-height 0.35s ease, opacity 0.25s ease 0.25s, margin 0.35s ease; }
+}
 /* wide screens: the rail leaves the stage and hugs the right edge */
 @media (min-width: 1500px) {
   .rail, body.show-papers .rail { position: fixed; top: 0; right: 0; width: 170px; min-width: 0; flex: none; }
   .rail-inner { top: 5rem; left: 0.5rem; right: 1rem; }
+  /* the bar spans the same width as the layout below it */
+  .topbar { padding-left: 2rem; padding-right: 2rem; }
   /* work view: equal space left of the photo, between the columns and before the rail */
   .stage { max-width: none; padding: 0; justify-content: flex-start; }
-  .about { margin-left: calc((100% - 560px) / 2); transition: margin-left 0.35s ease; }
-  body.show-papers .about { margin-left: calc((100% - 1282px) / 3); }
+  .about { margin-left: calc((100% - 560px) / 2); transition: margin-left 0.35s ease, padding-top 0.35s ease; }
+  /* sticky left column sits at mid-height of the window */
+  body.show-papers .about { margin-left: calc((100% - 1322px) / 3); padding-top: max(3rem, calc(50vh - 300px)); }
+  .papers-inner { width: 640px; }
+  body.show-papers .papers { flex-basis: 640px; }
   .papers { transition: flex-basis 0.35s ease, margin-left 0.35s ease, opacity 0.25s ease, transform 0.35s ease, visibility 0s linear 0.35s; }
   body.show-papers .papers {
-    margin-left: calc((100% - 1282px) / 3 - 48px);
+    margin-left: calc((100% - 1322px) / 3 - 48px);
     transition: flex-basis 0.35s ease, margin-left 0.35s ease, opacity 0.25s ease 0.1s, transform 0.35s ease, visibility 0s;
   }
 }
