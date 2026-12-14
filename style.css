@@ -109,7 +109,8 @@ body.show-papers .rail {
   transition: color 0.2s ease, font-size 0.25s ease, opacity 0.25s ease;
 }
 .rail .level-0 .label { font-size: 0.9rem; font-weight: 700; }
-.rail .level-1 .label { font-size: 0.8rem; opacity: 0; }
+.rail .level-1 .seg { left: 12px; }
+.rail .level-1 .label { left: 26px; font-size: 0.8rem; opacity: 0; }
 .rail .level-1.open .label { opacity: 1; }
 .rail .level-1.current .label { font-size: 0.95rem; }
 .rail .level-1:not(.open) { pointer-events: none; }
