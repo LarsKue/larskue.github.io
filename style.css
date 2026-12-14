@@ -39,9 +39,9 @@ a:hover, a:focus-visible { color: var(--accent); }
   flex: 0 0 0; min-width: 0; max-height: 0; overflow: hidden; opacity: 0; transform: translateX(60px); visibility: hidden;
   transition: flex-basis 0.35s ease, opacity 0.25s ease, transform 0.35s ease, visibility 0s linear 0.35s;
 }
-.papers-inner { width: 640px; padding: 3rem 0 4rem 3.5rem; }
+.papers-inner { width: 600px; padding: 3rem 0 4rem 3rem; }
 body.show-papers .papers {
-  flex-basis: 640px; max-height: none; opacity: 1; transform: none; visibility: visible;
+  flex-basis: 600px; max-height: none; opacity: 1; transform: none; visibility: visible;
   transition: flex-basis 0.35s ease, opacity 0.25s ease 0.1s, transform 0.35s ease, visibility 0s;
 }
 
@@ -71,29 +71,39 @@ h2:first-child { margin-top: 0; }
 .entries .desc { display: block; text-wrap: pretty; }
 .entries .title, h1, h2 { text-wrap: balance; }
 .entries li.has-fig { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
-.entries .fig { position: relative; display: block; min-height: 110px; border-radius: 4px; background: #fff; }
+.entries .fig { position: relative; display: block; min-height: 110px; }
+.entries .fig.card { border-radius: 6px; background: #fff; }
+@media (prefers-color-scheme: dark) { .entries .fig.card { filter: brightness(0.82); border-radius: 8px; } }
 .entries .fig img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
 @media (max-width: 560px) { .entries li.has-fig { grid-template-columns: 1fr; } .entries .fig { min-height: 150px; } }
 .more { color: var(--muted); }
 footer { margin-top: 1.5rem; font-size: 0.8rem; color: var(--muted); }
 
-/* side panel in the work view: scroll progress through the sections */
-.progress { display: none; }
-body.show-papers .about { position: sticky; top: 0; }
-body.show-papers .progress {
-  position: relative; display: inline-flex; flex-direction: column; gap: 0.9rem;
-  margin-top: 2rem; padding-left: 1.6rem; text-align: left; font-weight: 700; font-size: 1rem;
-  animation: fade-in 0.35s ease;
+body.show-papers .about { position: sticky; top: 0; align-self: flex-start; }
+
+/* rail on the right of the work view: a straight line, one segment per section and entry */
+.rail {
+  flex: 0 0 0; min-width: 0; height: 0; overflow: hidden; opacity: 0; visibility: hidden;
+  position: sticky; top: 0; align-self: flex-start;
+  transition: flex-basis 0.35s ease, opacity 0.25s ease, visibility 0s linear 0.35s;
 }
-.progress .track { position: absolute; left: 0.35rem; top: 0.35rem; bottom: 0.35rem; width: 2px; background: color-mix(in srgb, var(--muted) 35%, transparent); }
-.progress .fill { display: block; width: 100%; height: 0; background: var(--accent); }
-.progress a { position: relative; color: var(--muted); text-decoration: none; }
-.progress a::before {
-  content: ""; position: absolute; left: -1.6rem; top: 50%; width: 0.7rem; height: 0.7rem; margin-top: -0.35rem;
-  border-radius: 50%; background: var(--bg); border: 2px solid color-mix(in srgb, var(--muted) 60%, transparent); box-sizing: border-box;
+body.show-papers .rail {
+  flex: 0 1 180px; min-width: 150px; height: 100vh; opacity: 1; visibility: visible;
+  transition: flex-basis 0.35s ease, opacity 0.25s ease 0.1s, visibility 0s;
 }
-.progress a.active { color: var(--accent); }
-.progress a.active::before { background: var(--accent); border-color: var(--accent); }
+.rail-inner { position: absolute; top: 3rem; bottom: 2.5rem; left: 2rem; right: 0; }
+.rail .mark { position: absolute; left: 0; right: 0; display: block; color: var(--muted); text-decoration: none; }
+.rail .seg { position: absolute; left: 0; top: 0; bottom: 3px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 30%, transparent); transition: background 0.2s ease; }
+.rail .label {
+  position: absolute; left: 14px; right: 0; top: -0.2em; font-size: 0.8rem; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.2s ease;
+}
+.rail .level-0 .label { font-size: 0.88rem; font-weight: 700; }
+.rail .level-1 .label { left: 24px; }
+.rail .mark:hover .label { color: var(--text); }
+.rail .current .seg { background: var(--accent); }
+.rail .current .label, .rail .in-section .label { color: var(--accent); }
+
 section + section { margin-top: 2.5rem; }
 .entries .title:not(a) { display: block; }
 
@@ -113,8 +123,9 @@ section + section { margin-top: 2.5rem; }
   .tags { margin-bottom: 0.9rem; }
   footer { margin-top: 0.75rem; }
 }
+@media (max-width: 1359px) { .rail { display: none; } }
 /* screens too narrow for both columns: one view at a time, no sliding */
-@media (max-width: 1259px) {
+@media (max-width: 1219px) {
   .stage { display: block; max-width: 680px; }
   .about { padding-bottom: 2rem; }
   .papers { display: none; opacity: 1; transform: none; visibility: visible; max-height: none; }
@@ -122,7 +133,6 @@ section + section { margin-top: 2.5rem; }
   body.show-papers .about { display: none; }
   body.show-papers .papers { display: block; }
   .about, body.show-papers .papers { animation: fade-in 0.3s ease; }
-  body.show-papers .progress { display: none; }
 }
 @keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) {

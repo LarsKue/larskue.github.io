@@ -39,12 +39,6 @@
   <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>CV</a></li>
       </ul>
       <footer>© 2026 Lars Kühmichel (Kuehmichel)</footer>
-      <nav class="progress" aria-label="Sections">
-        <span class="track" aria-hidden="true"><span class="fill"></span></span>
-        <a href="#work-software" data-section>Software</a>
-        <a href="#work-publications" data-section>Publications</a>
-        <a href="#work-talks" data-section>Talks</a>
-      </nav>
     </div>
   </section>
   <section class="papers" id="work" aria-label="Software, publications and talks">
@@ -52,8 +46,8 @@
     <section id="work-software">
     <h2>Software</h2>
     <ul class="entries">
-      <li class="has-fig">
-        <a class="fig" href="https://github.com/bayesflow-org/bayesflow" tabindex="-1" aria-hidden="true"><img src="figures/bayesflow.webp" alt=""></a>
+      <li class="has-fig" data-short="BayesFlow">
+        <a class="fig" href="https://github.com/bayesflow-org/bayesflow" tabindex="-1" aria-hidden="true"><picture><img src="figures/bayesflow.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://github.com/bayesflow-org/bayesflow">BayesFlow</a>
           <span class="meta"><span class="nw">co-lead</span> developer · 100k+ downloads</span>
@@ -65,56 +59,56 @@
     <section id="work-publications">
     <h2>Publications</h2>
     <ul class="entries">
-      <li class="has-fig">
-        <a class="fig" href="https://arxiv.org/abs/2512.22999" tabindex="-1" aria-hidden="true"><img src="figures/jadai.webp" alt=""></a>
+      <li class="has-fig" data-short="JADAI">
+        <a class="fig card" href="https://arxiv.org/abs/2512.22999" tabindex="-1" aria-hidden="true"><picture><img src="figures/jadai.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://arxiv.org/abs/2512.22999">JADAI: Jointly Amortizing Adaptive Design and Bayesian&nbsp;Inference</a>
           <span class="meta">ICML 2026 · equal first author</span>
           <span class="desc">We propose a&nbsp;unified framework that jointly trains a&nbsp;design policy and a&nbsp;posterior network to accelerate and scale Bayesian adaptive design and&nbsp;inference.</span>
         </div>
       </li>
-      <li class="has-fig">
-        <a class="fig" href="https://arxiv.org/abs/2609.37381" tabindex="-1" aria-hidden="true"><img src="figures/latent-sbi.webp" alt=""></a>
+      <li class="has-fig" data-short="Latent SBI">
+        <a class="fig" href="https://arxiv.org/abs/2609.37381" tabindex="-1" aria-hidden="true"><picture><source srcset="figures/latent-sbi-dark.webp" media="(prefers-color-scheme: dark)"><img src="figures/latent-sbi.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://arxiv.org/abs/2609.37381"><span class="nw">High-Dimensional</span> <span class="nw">Simulation-Based</span> Inference in Latent&nbsp;Spaces</a>
           <span class="meta">Preprint 2026 · first author</span>
           <span class="desc">An <span class="nw">equal-compute</span> study showing that <span class="nw">latent-space</span> <span class="nw">simulation-based</span> inference matches <span class="nw">target-space</span> accuracy and calibration while sampling orders of magnitude&nbsp;faster.</span>
         </div>
       </li>
-      <li class="has-fig">
-        <a class="fig" href="https://arxiv.org/abs/2602.07098" tabindex="-1" aria-hidden="true"><img src="figures/bayesflow2.webp" alt=""></a>
+      <li class="has-fig" data-short="BayesFlow 2">
+        <a class="fig" href="https://arxiv.org/abs/2602.07098" tabindex="-1" aria-hidden="true"><picture><source srcset="figures/bayesflow2-dark.webp" media="(prefers-color-scheme: dark)"><img src="figures/bayesflow2.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://arxiv.org/abs/2602.07098">BayesFlow 2: <span class="nw">Multi-Backend</span> Amortized Bayesian Inference in&nbsp;Python</a>
           <span class="meta">JSS, in review · first author</span>
           <span class="desc">We introduce BayesFlow 2, which runs one <span class="nw">user-friendly</span> API on JAX, PyTorch or TensorFlow and adds diffusion, flow matching and consistency&nbsp;models.</span>
         </div>
       </li>
-      <li class="has-fig">
-        <a class="fig" href="https://arxiv.org/abs/2312.10107" tabindex="-1" aria-hidden="true"><img src="figures/context-dg.webp" alt=""></a>
+      <li class="has-fig" data-short="Context DG">
+        <a class="fig" href="https://arxiv.org/abs/2312.10107" tabindex="-1" aria-hidden="true"><picture><source srcset="figures/context-dg-dark.webp" media="(prefers-color-scheme: dark)"><img src="figures/context-dg.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://arxiv.org/abs/2312.10107">Towards <span class="nw">Context-Aware</span> Domain&nbsp;Generalization</a>
           <span class="meta">NeurIPS 2025 workshop · equal first author</span>
           <span class="desc">We analyze theoretically and empirically when set embeddings of the input distribution help domain generalization, and use them to flag <span class="nw">out-of-distribution</span>&nbsp;data.</span>
         </div>
       </li>
-      <li class="has-fig">
-        <a class="fig" href="https://arxiv.org/abs/2512.04970" tabindex="-1" aria-hidden="true"><img src="figures/single-pixel.webp" alt=""></a>
+      <li class="has-fig" data-short="Single-pixel CL">
+        <a class="fig card" href="https://arxiv.org/abs/2512.04970" tabindex="-1" aria-hidden="true"><picture><img src="figures/single-pixel.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://arxiv.org/abs/2512.04970">Stable <span class="nw">Single-Pixel</span> Contrastive Learning for Semantic and Geometric&nbsp;Tasks</a>
           <span class="meta">NeurIPS 2025 workshop · <span class="nw">co-author</span></span>
           <span class="desc">We introduce stable contrastive losses that learn overcomplete <span class="nw">pixel-level</span> descriptors combining semantic and geometric&nbsp;information.</span>
         </div>
       </li>
-      <li class="has-fig">
-        <a class="fig" href="https://arxiv.org/abs/2408.13230" tabindex="-1" aria-hidden="true"><img src="figures/multilevel.webp" alt=""></a>
+      <li class="has-fig" data-short="Multilevel">
+        <a class="fig" href="https://arxiv.org/abs/2408.13230" tabindex="-1" aria-hidden="true"><picture><source srcset="figures/multilevel-dark.webp" media="(prefers-color-scheme: dark)"><img src="figures/multilevel.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://arxiv.org/abs/2408.13230">Amortized Bayesian Multilevel&nbsp;Models</a>
           <span class="meta">Bayesian Analysis 2025 · <span class="nw">co-author</span></span>
           <span class="desc">We extend amortized Bayesian inference to multilevel (hierarchical)&nbsp;models.</span>
         </div>
       </li>
-      <li class="has-fig">
-        <a class="fig" href="https://arxiv.org/abs/2306.13520" tabindex="-1" aria-hidden="true"><img src="figures/gaussianization.webp" alt=""></a>
+      <li class="has-fig" data-short="Gaussianization">
+        <a class="fig card" href="https://arxiv.org/abs/2306.13520" tabindex="-1" aria-hidden="true"><picture><img src="figures/gaussianization.webp" alt=""></picture></a>
         <div class="text">
           <a class="title" href="https://arxiv.org/abs/2306.13520">On the Convergence Rate of Gaussianization with Random&nbsp;Rotations</a>
           <span class="meta">ICML 2023 · second author</span>
@@ -127,14 +121,14 @@
     <section id="work-talks">
     <h2>Talks</h2>
     <ul class="entries">
-      <li>
+      <li data-short="GCPR tutorial">
         <div class="text">
           <span class="title">Generative Models for Computer Vision and the&nbsp;Sciences</span>
           <span class="meta">GCPR 2023 · tutorial with Peter Sorrenson and Felix Draxler</span>
           <span class="desc">A tutorial on generative models and how to use them in computer vision and the natural&nbsp;sciences.</span>
         </div>
       </li>
-      <li>
+      <li data-short="Flatiron talk">
         <div class="text">
           <span class="title">BayesFlow</span>
           <span class="meta">Talk at the Flatiron Institute, New York · 2025</span>
@@ -145,6 +139,7 @@
     </section>
     </div>
   </section>
+  <aside class="rail" aria-label="Sections"><div class="rail-inner"></div></aside>
   </main>
   <script>
     // About and Work are two states of one page: #work slides the work panel in
@@ -156,7 +151,7 @@
         if (a.getAttribute("href") === (on ? "#work" : "#about")) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       });
-      progress();
+      requestAnimationFrame(() => { layout(); progress(); });
     };
     document.querySelectorAll(".pages a[href^='#'], .brand").forEach(a => a.addEventListener("click", e => {
       e.preventDefault();
@@ -165,27 +160,57 @@
       scrollTo({ top: 0 });
     }));
 
-    // side panel: scroll progress through software, publications and talks
+    // rail: one straight line, a segment per section and per entry; the current part is navy
     const panel = document.querySelector(".papers-inner");
-    const fill = document.querySelector(".progress .fill");
-    const marks = [...document.querySelectorAll(".progress [data-section]")];
-    const sections = marks.map(a => document.querySelector(a.getAttribute("href")));
-    function progress() {
-      const r = panel.getBoundingClientRect();
-      const span = r.height - innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-      fill.style.height = (p * 100) + "%";
-      let active = 0;
-      sections.forEach((sec, i) => { if (sec.getBoundingClientRect().top < innerHeight * 0.4) active = i; });
-      if (p >= 0.999) active = sections.length - 1;
-      marks.forEach((a, i) => a.classList.toggle("active", i === active));
+    const rail = document.querySelector(".rail-inner");
+    const items = [];
+    panel.querySelectorAll(":scope > section").forEach(sec => {
+      items.push({ el: sec, label: sec.querySelector("h2").textContent, level: 0 });
+      sec.querySelectorAll("li[data-short]").forEach(li => items.push({ el: li, label: li.dataset.short, level: 1 }));
+    });
+    items.forEach(it => {
+      it.node = document.createElement("a");
+      it.node.href = "#";
+      it.node.className = "mark level-" + it.level;
+      it.node.innerHTML = '<span class="seg"></span><span class="label"></span>';
+      it.node.querySelector(".label").textContent = it.label;
+      it.node.addEventListener("click", e => {
+        e.preventDefault();
+        scrollTo({ top: it.el.getBoundingClientRect().top + scrollY - 24, behavior: "smooth" });
+      });
+      rail.append(it.node);
+    });
+    function layout() {
+      const H = panel.offsetHeight, h = rail.clientHeight;
+      let last = -Infinity;
+      items.forEach(it => {
+        const top = it.el.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+        const y = Math.max(top / H * h, last + (it.level ? 20 : 26));
+        it.y = y; last = y;
+      });
+      items.forEach((it, i) => {
+        const next = i + 1 < items.length ? items[i + 1].y : h;
+        it.node.style.top = it.y + "px";
+        it.node.style.height = Math.max(2, next - it.y) + "px";
+      });
     }
-    marks.forEach((a, i) => a.addEventListener("click", e => {
-      e.preventDefault();
-      scrollTo({ top: sections[i].getBoundingClientRect().top + scrollY - 24, behavior: "smooth" });
-    }));
+    function progress() {
+      if (!document.body.classList.contains("show-papers")) return;
+      const read = scrollY + innerHeight / 3;
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      let cur = 0, sec = 0;
+      items.forEach((it, i) => { if (it.el.getBoundingClientRect().top + scrollY <= read) cur = i; });
+      if (atEnd) cur = items.length - 1;
+      items.forEach((it, i) => { if (!it.level && i <= cur) sec = i; });
+      items.forEach((it, i) => {
+        it.node.classList.toggle("current", i === cur);
+        it.node.classList.toggle("in-section", i === sec);
+      });
+    }
     addEventListener("scroll", progress, { passive: true });
-    addEventListener("resize", progress);
+    addEventListener("resize", () => { layout(); progress(); });
+    addEventListener("load", () => { layout(); progress(); });
+    layout();
 
     addEventListener("popstate", sync);
     sync();
